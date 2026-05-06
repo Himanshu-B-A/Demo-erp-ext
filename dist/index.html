@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="description" content="JJMMC Medical College ERP System - Manage admissions, academics, clinical postings, examinations, and more." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>JJMMC ERP System</title>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('jjmmc-theme');
+          var m = (s === 'light' || s === 'dark' || s === 'system') ? s : 'system';
+          var d = m === 'dark' || (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var r = document.documentElement;
+          if (d) { r.classList.add('dark'); r.style.colorScheme = 'dark'; }
+          else { r.classList.remove('dark'); r.style.colorScheme = 'light'; }
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Dx5OAMDg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DDIPqblB.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

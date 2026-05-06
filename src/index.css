@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased font-sans transition-colors duration-200;
+  }
+  html.dark body {
+    @apply bg-surface-950 text-slate-200;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white rounded;
+  }
+  html.dark *:focus-visible {
+    @apply ring-brand-400 ring-offset-surface-950;
+  }
+  hr {
+    @apply border-slate-200;
+  }
+  html.dark hr {
+    @apply border-surface-800;
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /* Cards                                                              */
+  /* ------------------------------------------------------------------ */
+  .card {
+    @apply bg-white rounded-2xl shadow-soft border border-slate-100;
+  }
+  html.dark .card {
+    @apply bg-surface-900 border-surface-800 shadow-soft-dark;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-slate-100 flex items-center justify-between;
+  }
+  html.dark .card-header {
+    @apply border-surface-800;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Buttons                                                            */
+  /* ------------------------------------------------------------------ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800;
+  }
+  /* Dark mode: pastel brand (low saturation, high lightness) on surface */
+  html.dark .btn-primary {
+    @apply bg-brand-300 text-surface-950 hover:bg-brand-200;
+  }
+  .btn-secondary {
+    @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200;
+  }
+  html.dark .btn-secondary {
+    @apply bg-surface-800 text-slate-200 hover:bg-surface-700;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+  html.dark .btn-ghost {
+    @apply text-slate-300 hover:bg-surface-800;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  html.dark .btn-danger {
+    @apply bg-red-300 text-surface-950 hover:bg-red-200;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Form controls                                                      */
+  /* ------------------------------------------------------------------ */
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition;
+  }
+  html.dark .input {
+    @apply border-surface-700 bg-surface-900 text-slate-100 placeholder:text-slate-500 focus:border-brand-300 focus:ring-brand-500/15;
+  }
+  .label {
+    @apply text-xs font-medium text-slate-600 mb-1 block;
+  }
+  html.dark .label {
+    @apply text-slate-300;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Badges (desaturated tints in dark mode for accessibility)          */
+  /* ------------------------------------------------------------------ */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  /*
+   * Dark-mode badges follow the design-system desaturation rule (bottom row of
+   * the colour pattern image): foreground uses the lighter, less-saturated
+   * shade-200, with a low-opacity tint background and faint matching border.
+   */
+  .badge-green {
+    @apply badge bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  html.dark .badge-green {
+    @apply bg-emerald-300/10 text-emerald-200 border-emerald-300/25;
+  }
+  .badge-red {
+    @apply badge bg-red-50 text-red-700 border border-red-200;
+  }
+  html.dark .badge-red {
+    @apply bg-red-300/10 text-red-200 border-red-300/25;
+  }
+  .badge-amber {
+    @apply badge bg-amber-50 text-amber-700 border border-amber-200;
+  }
+  html.dark .badge-amber {
+    @apply bg-amber-300/10 text-amber-200 border-amber-300/25;
+  }
+  .badge-blue {
+    @apply badge bg-blue-50 text-blue-700 border border-blue-200;
+  }
+  html.dark .badge-blue {
+    @apply bg-blue-300/10 text-blue-200 border-blue-300/25;
+  }
+  .badge-slate {
+    @apply badge bg-slate-100 text-slate-700 border border-slate-200;
+  }
+  html.dark .badge-slate {
+    @apply bg-surface-800 text-slate-300 border-surface-700;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Tables                                                             */
+  /* ------------------------------------------------------------------ */
+  .table-base {
+    @apply w-full text-sm text-left;
+  }
+  .table-base thead {
+    @apply bg-slate-50 text-xs uppercase tracking-wide text-slate-500;
+  }
+  html.dark .table-base thead {
+    @apply bg-surface-900/80 text-slate-400;
+  }
+  .table-base th {
+    @apply px-4 py-3 font-semibold;
+  }
+  .table-base td {
+    @apply px-4 py-3 border-t border-slate-100 text-slate-700;
+  }
+  html.dark .table-base td {
+    @apply border-surface-800 text-slate-300;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-slate-50;
+  }
+  html.dark .table-base tbody tr:hover {
+    @apply bg-surface-800/60;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Misc                                                               */
+  /* ------------------------------------------------------------------ */
+  .section-title {
+    @apply text-xl font-semibold text-slate-800;
+  }
+  html.dark .section-title {
+    @apply text-slate-100;
+  }
+  .stat-card {
+    @apply card p-5 flex items-center justify-between gap-4;
+  }
+}
+
+/* Print styles for certificates & receipts */
+@media print {
+  body * { visibility: hidden; }
+  .printable, .printable * { visibility: visible; }
+  .printable { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+  .no-print { display: none !important; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-track { background: transparent; }
+html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
